@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm test
+      - name: Verify preset.js CommonJS ESM-entry resolution and npm pack dry-run
+        run: |
+          node -e "const p = require('./preset.js'); const m = p.managerEntries(); const pr = p.previewAnnotations(); if (!m[0].endsWith('dist/manager.mjs') && !m[0].endsWith('dist\\\\manager.mjs')) throw new Error('Invalid manager entry: ' + m[0]); if (!pr[0].endsWith('dist/preview.mjs') && !pr[0].endsWith('dist\\\\preview.mjs')) throw new Error('Invalid preview entry: ' + pr[0]); if (p.managerEntries(m).length !== 1 || p.previewAnnotations(pr).length !== 1) throw new Error('Duplicate preset entries');"
+          npm pack --dry-run

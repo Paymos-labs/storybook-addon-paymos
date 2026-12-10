@@ -1,0 +1,128 @@
+{
+  "name": "storybook-addon-paymos",
+  "version": "1.0.0",
+  "description": "Storybook addon for testing Paymos custodial crypto checkout flows (4 stablecoins: USDT, USDC, USD1, DAI, plus gold-backed XAUT across 13 networks), invoice states, and offline HMAC-SHA256 webhook verification.",
+  "author": "Paymos Labs <support@paymos.io>",
+  "license": "MIT",
+  "homepage": "https://paymos.io/docs/overview",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Paymos-labs/storybook-addon-paymos"
+  },
+  "bugs": {
+    "url": "https://github.com/Paymos-labs/storybook-addon-paymos/issues"
+  },
+  "keywords": [
+    "storybook-addon",
+    "test",
+    "payments",
+    "checkout",
+    "webhooks",
+    "sandbox",
+    "stablecoins",
+    "paymos"
+  ],
+  "storybook": {
+    "displayName": "Paymos",
+    "icon": "https://raw.githubusercontent.com/Paymos-labs/storybook-addon-paymos/main/assets/icon.png",
+    "supportedFrameworks": [
+      "react",
+      "vue",
+      "angular",
+      "web-components",
+      "html",
+      "svelte",
+      "preact"
+    ]
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./preset": {
+      "import": {
+        "types": "./dist/preset.d.mts",
+        "default": "./dist/preset.mjs"
+      },
+      "require": {
+        "types": "./dist/preset.d.cts",
+        "default": "./dist/preset.cjs"
+      }
+    },
+    "./preset.js": "./preset.js",
+    "./manager": {
+      "import": {
+        "types": "./dist/manager.d.mts",
+        "default": "./dist/manager.mjs"
+      },
+      "require": {
+        "types": "./dist/manager.d.cts",
+        "default": "./dist/manager.cjs"
+      }
+    },
+    "./preview": {
+      "import": {
+        "types": "./dist/preview.d.mts",
+        "default": "./dist/preview.mjs"
+      },
+      "require": {
+        "types": "./dist/preview.d.cts",
+        "default": "./dist/preview.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "preset.js",
+    "assets/icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/manager.cjs",
+    "./dist/manager.mjs",
+    "./preset.js"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "prepublishOnly": "npm run check && npm run build && npm test"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "storybook": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0-0",
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "storybook": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.5",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
