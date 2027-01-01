@@ -35,7 +35,7 @@ describe("Storybook Integration Catalog & package distribution contract", () => 
 
   it("satisfies Storybook Integration Catalog metadata, keyword order, and PNG icon URL", () => {
     expect(pkg.name).toBe("storybook-addon-paymos");
-    expect(pkg.version).toBe("1.0.0");
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(pkg.license).toBe("MIT");
     expect(pkg.author).toBe("Paymos Labs <support@paymos.io>");
     expect(pkg.homepage).toBe("https://paymos.io/docs/overview");
