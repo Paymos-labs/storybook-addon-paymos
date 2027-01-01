@@ -1,6 +1,6 @@
 {
   "name": "storybook-addon-paymos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Storybook addon for testing Paymos custodial crypto checkout flows (4 stablecoins: USDT, USDC, USD1, DAI, plus gold-backed XAUT across 13 networks), invoice states, and offline HMAC-SHA256 webhook verification.",
   "author": "Paymos Labs <support@paymos.io>",
   "license": "MIT",
